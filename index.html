@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Knightley Studio — premium stationery, journals, and thoughtful gifts. Letters worth keeping. Launching 2026.">
+<meta property="og:title" content="Knightley Studio">
+<meta property="og:description" content="Letters worth keeping. Premium stationery, journals, and thoughtful gifts. Launching 2026.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://knightleystudio.com">
+<meta name="twitter:card" content="summary_large_image">
+<title>Knightley Studio — Letters worth keeping</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23F5EFE4'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='52' font-style='italic' fill='%231F3A2A' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ═══════════════════════════════════════════════════════════════
+   KNIGHTLEY STUDIO — Editorial literary premium
+   Inspired by: Penguin Classics first editions, copperplate
+   engraving, vintage wax seals, fine bookbinding, hand-set type
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Brand palette */
+  --ivory:        #F5EFE4;
+  --ivory-deep:   #EDE5D5;
+  --ivory-shadow: #E0D6C2;
+  --paper:        #F5EFE4;
+  --paper-warm:   #F1E9D8;
+
+  --soft-black:        #1B1B1B;
+  --soft-black-muted:  #2F2F2F;
+  --soft-black-light:  #4A4540;
+
+  --bottle-green:        #1F3A2A;
+  --bottle-green-light:  #2D4A38;
+  --bottle-green-deep:   #16291E;
+
+  --navy:        #1F2A44;
+  --old-gold:    #B68B3F;
+  --old-gold-deep: #957026;
+  --old-gold-light: #D4AA5E;
+  --dusty-pink:  #C9A9A0;
+
+  --rule:        #C9BFAB;
+  --rule-soft:   #DDD3BC;
+
+  /* Typography */
+  --display:  'Cormorant Garamond', 'Garamond', 'Times New Roman', serif;
+  --body:     'EB Garamond', Georgia, serif;
+  --ui:       'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Easing */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--body);
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--soft-black);
+  background: var(--paper);
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ═══════════ PAPER TEXTURE LAYER ═══════════ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: multiply;
+}
+
+/* Subtle warmth gradient on top */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 5%, rgba(182, 139, 63, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 95%, rgba(31, 58, 42, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(201, 191, 171, 0.05) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HEADER NAV — minimal, refined
+   ═══════════════════════════════════════════════════════════════ */
+
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 40px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  opacity: 0;
+  animation: fadeIn 1.4s var(--ease) 0.3s forwards;
+}
+
+.site-mark {
+  font-family: var(--display);
+  font-size: 14px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--soft-black);
+  font-weight: 500;
+}
+
+.site-meta {
+  font-family: var(--ui);
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--soft-black-light);
+  font-weight: 400;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HERO — copperplate engraving feel
+   ═══════════════════════════════════════════════════════════════ */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 140px 40px 100px;
+  position: relative;
+  text-align: center;
+}
+
+/* Outer decorative double-line frame */
+.hero-frame {
+  position: absolute;
+  inset: 100px 80px 60px;
+  pointer-events: none;
+  opacity: 0;
+  animation: fadeIn 2s var(--ease) 0.5s forwards;
+}
+
+.hero-frame::before,
+.hero-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--rule);
+}
+.hero-frame::after {
+  inset: 6px;
+  border-color: var(--old-gold);
+  opacity: 0.35;
+}
+
+/* Corner ornaments on frame */
+.corner {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  opacity: 0;
+  animation: fadeIn 1.6s var(--ease) 1.4s forwards;
+}
+.corner svg { width: 100%; height: 100%; display: block; }
+.corner.tl { top: -18px; left: -18px; }
+.corner.tr { top: -18px; right: -18px; transform: rotate(90deg); }
+.corner.bl { bottom: -18px; left: -18px; transform: rotate(-90deg); }
+.corner.br { bottom: -18px; right: -18px; transform: rotate(180deg); }
+
+/* MONOGRAM SEAL — central element */
+.monogram-seal {
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 56px;
+  position: relative;
+  opacity: 0;
+  transform: scale(0.85) rotate(-2deg);
+  animation: sealAppear 1.6s var(--ease) 0.6s forwards;
+}
+
+.monogram-seal svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Subtle pulse on seal */
+@keyframes sealPulse {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.015) rotate(0deg); }
+}
+
+.monogram-seal:hover {
+  animation: sealPulse 2s ease-in-out infinite;
+}
+
+/* Establish year overline */
+.hero-overline {
+  font-family: var(--ui);
+  font-size: 10px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--old-gold-deep);
+  margin-bottom: 18px;
+  opacity: 0;
+  animation: riseUp 1.2s var(--ease) 0.9s forwards;
+}
+
+.hero-overline-mark {
+  display: inline-block;
+  margin: 0 14px;
+  color: var(--old-gold);
+}
+
+/* Brand wordmark */
+.brand-name {
+  font-family: var(--display);
+  font-size: clamp(56px, 9vw, 112px);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: var(--soft-black);
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: riseUp 1.4s var(--ease) 1.1s forwards;
+}
+
+.brand-name .amp {
+  display: inline-block;
+  color: var(--bottle-green);
+  font-style: italic;
+  font-weight: 300;
+  transform: translateY(-0.05em);
+  margin: 0 -0.05em;
+}
+
+/* Tagline */
+.brand-tagline {
+  font-family: var(--body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(22px, 2.4vw, 28px);
+  color: var(--bottle-green);
+  letter-spacing: 0.015em;
+  margin-bottom: 56px;
+  opacity: 0;
+  transform: translateY(15px);
+  animation: riseUp 1.2s var(--ease) 1.4s forwards;
+}
+
+/* Scroll cue */
+.scroll-cue {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--ui);
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--soft-black-light);
+  opacity: 0;
+  animation: fadeIn 1s var(--ease) 2.2s forwards;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.scroll-cue::after {
+  content: '';
+  width: 1px;
+  height: 36px;
+  background: var(--soft-black-light);
+  animation: scrollLine 2.4s ease-in-out infinite;
+  transform-origin: top;
+}
+
+@keyframes scrollLine {
+  0%, 100% { transform: scaleY(0.3); opacity: 0.3; }
+  50% { transform: scaleY(1); opacity: 0.9; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SECTION DIVIDER FLOURISH
+   ═══════════════════════════════════════════════════════════════ */
+
+.flourish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  margin: 0 auto;
+  max-width: 480px;
+  padding: 0 40px;
+}
+
+.flourish .line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--rule) 30%,
+    var(--rule) 70%,
+    transparent 100%
+  );
+}
+
+.flourish .ornament {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--old-gold);
+}
+
+.flourish .ornament svg {
+  width: 18px;
+  height: 18px;
+}
+
+.flourish .ornament-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--old-gold);
+  border-radius: 50%;
+  transform: rotate(45deg);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MANIFESTO — editorial single column
+   ═══════════════════════════════════════════════════════════════ */
+
+.manifesto {
+  padding: 140px 40px;
+  position: relative;
+}
+
+.manifesto-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+
+.section-label {
+  font-family: var(--ui);
+  font-size: 10px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--old-gold-deep);
+  margin-bottom: 28px;
+  font-weight: 500;
+}
+
+.section-label-divider {
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--old-gold);
+  margin: 0 14px;
+  vertical-align: middle;
+}
+
+.manifesto-eyebrow {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--bottle-green);
+  margin-bottom: 32px;
+  letter-spacing: 0.02em;
+}
+
+.manifesto-text {
+  font-family: var(--display);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--soft-black);
+  letter-spacing: 0.005em;
+}
+
+.manifesto-text em {
+  font-style: italic;
+  color: var(--bottle-green);
+}
+
+.manifesto-text .drop {
+  font-family: var(--display);
+  font-size: 1.4em;
+  font-style: italic;
+  color: var(--old-gold-deep);
+  line-height: 1;
+}
+
+/* Decorative side ornaments */
+.manifesto::before,
+.manifesto::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 1px;
+  height: 80px;
+  background: var(--rule);
+  transform: translateY(-50%);
+  opacity: 0.6;
+}
+.manifesto::before { left: 8%; }
+.manifesto::after { right: 8%; }
+
+/* ═══════════════════════════════════════════════════════════════
+   COMING SOON — split editorial layout
+   ═══════════════════════════════════════════════════════════════ */
+
+.coming {
+  padding: 120px 40px 140px;
+  background: var(--ivory-deep);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Vintage ledger lines effect */
+.coming::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 47px,
+      rgba(31, 58, 42, 0.025) 47px,
+      rgba(31, 58, 42, 0.025) 48px
+    );
+  pointer-events: none;
+}
+
+.coming-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+  position: relative;
+}
+
+.coming-left {
+  text-align: left;
+}
+
+.coming-heading {
+  font-family: var(--display);
+  font-size: clamp(40px, 5vw, 60px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--soft-black);
+  margin-bottom: 32px;
+  letter-spacing: 0.01em;
+}
+
+.coming-heading em {
+  font-style: italic;
+  color: var(--bottle-green);
+  font-weight: 300;
+}
+
+.coming-text {
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--soft-black-muted);
+  margin-bottom: 36px;
+  max-width: 440px;
+}
+
+.coming-meta-list {
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.coming-meta-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--ui);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.coming-meta-list .label {
+  color: var(--soft-black-light);
+}
+
+.coming-meta-list .value {
+  font-family: var(--display);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 16px;
+  color: var(--bottle-green);
+  font-weight: 500;
+}
+
+/* Right: catalog preview / collection list */
+.coming-right {
+  position: relative;
+}
+
+.catalog-card {
+  background: var(--paper);
+  padding: 56px 48px;
+  border: 1px solid var(--rule);
+  position: relative;
+  box-shadow: 0 30px 60px -25px rgba(31, 27, 27, 0.15);
+}
+
+.catalog-card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--old-gold);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.catalog-stamp {
+  position: absolute;
+  top: -24px;
+  right: -24px;
+  width: 88px;
+  height: 88px;
+  background: var(--bottle-green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: var(--old-gold-light);
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  transform: rotate(-12deg);
+  box-shadow: 0 8px 20px -8px rgba(31, 58, 42, 0.4);
+  z-index: 2;
+}
+
+.catalog-stamp .yr {
+  font-size: 22px;
+  font-weight: 500;
+  font-style: normal;
+  margin-top: 2px;
+}
+
+.catalog-stamp::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--old-gold-light);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.catalog-title {
+  font-family: var(--ui);
+  font-size: 10px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--old-gold-deep);
+  margin-bottom: 32px;
+  font-weight: 500;
+}
+
+.catalog-list {
+  list-style: none;
+}
+
+.catalog-list li {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--soft-black);
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  letter-spacing: 0.005em;
+  transition: color 0.4s var(--ease);
+}
+
+.catalog-list li:hover {
+  color: var(--bottle-green);
+}
+
+.catalog-list li:last-child {
+  border-bottom: none;
+}
+
+.catalog-list .num {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--old-gold-deep);
+  letter-spacing: 0.08em;
+  font-weight: 400;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CONTACT — minimal, refined
+   ═══════════════════════════════════════════════════════════════ */
+
+.contact {
+  padding: 140px 40px;
+  text-align: center;
+}
+
+.contact-inner {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.contact-heading {
+  font-family: var(--display);
+  font-size: clamp(36px, 4.5vw, 52px);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--soft-black);
+  margin-bottom: 24px;
+  letter-spacing: 0.005em;
+}
+
+.contact-text {
+  font-family: var(--body);
+  font-size: 18px;
+  color: var(--soft-black-muted);
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+
+.contact-email {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 56px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  position: relative;
+  text-decoration: none;
+  color: var(--soft-black);
+  transition: all 0.5s var(--ease);
+}
+
+.contact-email::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--old-gold);
+  opacity: 0.3;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease);
+}
+
+.contact-email:hover {
+  background: var(--bottle-green);
+  color: var(--ivory);
+  border-color: var(--bottle-green);
+}
+
+.contact-email:hover::before {
+  opacity: 0.8;
+  inset: 6px;
+}
+
+.contact-email:hover .contact-email-label {
+  color: var(--old-gold-light);
+}
+
+.contact-email-label {
+  font-family: var(--ui);
+  font-size: 9px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--old-gold-deep);
+  font-weight: 500;
+  transition: color 0.5s var(--ease);
+}
+
+.contact-email-address {
+  font-family: var(--display);
+  font-size: 22px;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FOOTER — colophon style
+   ═══════════════════════════════════════════════════════════════ */
+
+.colophon {
+  padding: 80px 40px 60px;
+  border-top: 1px solid var(--rule);
+  background: var(--ivory);
+  text-align: center;
+  position: relative;
+}
+
+.colophon-mark {
+  font-family: var(--display);
+  font-size: 28px;
+  color: var(--old-gold);
+  margin-bottom: 24px;
+  letter-spacing: 0.1em;
+}
+
+.colophon-text {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--soft-black-muted);
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+}
+
+.colophon-text strong {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--soft-black);
+  letter-spacing: 0.04em;
+}
+
+.colophon-meta {
+  margin-top: 28px;
+  font-family: var(--ui);
+  font-size: 9px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--soft-black-light);
+  font-weight: 400;
+}
+
+.colophon-meta-dot {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  background: var(--old-gold);
+  border-radius: 50%;
+  margin: 0 14px;
+  vertical-align: middle;
+  transform: translateY(-2px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes riseUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sealAppear {
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 1.2s var(--ease),
+    transform 1.2s var(--ease);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  .site-header {
+    padding: 24px 28px;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .site-meta {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+  }
+
+  .hero {
+    padding: 130px 24px 80px;
+  }
+
+  .hero-frame {
+    inset: 90px 24px 40px;
+  }
+
+  .monogram-seal {
+    width: 110px;
+    height: 110px;
+    margin-bottom: 40px;
+  }
+
+  .manifesto,
+  .coming,
+  .contact {
+    padding: 90px 24px;
+  }
+
+  .manifesto::before,
+  .manifesto::after {
+    display: none;
+  }
+
+  .coming-inner {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .coming-left {
+    text-align: center;
+  }
+
+  .coming-text {
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .catalog-card {
+    padding: 44px 32px;
+  }
+
+  .catalog-stamp {
+    top: -20px;
+    right: -10px;
+    width: 76px;
+    height: 76px;
+    font-size: 12px;
+  }
+
+  .catalog-stamp .yr {
+    font-size: 19px;
+  }
+
+  .catalog-list li {
+    font-size: 19px;
+    padding: 14px 0;
+  }
+
+  .contact-email {
+    padding: 24px 36px;
+  }
+
+  .contact-email-address {
+    font-size: 18px;
+  }
+
+  .scroll-cue { bottom: 40px; }
+
+  body { font-size: 17px; }
+}
+
+@media (max-width: 480px) {
+  .hero-frame { inset: 86px 16px 30px; }
+  .brand-name { letter-spacing: 0.02em; }
+  .corner { width: 28px; height: 28px; }
+}
+
+/* Selection */
+::selection {
+  background: var(--bottle-green);
+  color: var(--old-gold-light);
+}
+
+/* Print */
+@media print {
+  body { background: white; }
+  body::before, body::after { display: none; }
+}
+
+</style>
+</head>
+<body>
+
+<main>
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <header class="site-header">
+    <div class="site-mark">Knightley Studio</div>
+    <div class="site-meta">Est. MMXXVI · Wyoming</div>
+  </header>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero">
+
+    <div class="hero-frame">
+      <div class="corner tl">
+        <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#B68B3F" stroke-width="0.8">
+          <path d="M 1 18 L 1 1 L 18 1" />
+          <path d="M 5 14 Q 5 5 14 5" opacity="0.7"/>
+          <circle cx="1" cy="1" r="1.5" fill="#B68B3F" stroke="none"/>
+          <path d="M 8 1 L 14 1 M 1 8 L 1 14" stroke-width="0.5" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="corner tr">
+        <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#B68B3F" stroke-width="0.8">
+          <path d="M 1 18 L 1 1 L 18 1" />
+          <path d="M 5 14 Q 5 5 14 5" opacity="0.7"/>
+          <circle cx="1" cy="1" r="1.5" fill="#B68B3F" stroke="none"/>
+          <path d="M 8 1 L 14 1 M 1 8 L 1 14" stroke-width="0.5" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="corner bl">
+        <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#B68B3F" stroke-width="0.8">
+          <path d="M 1 18 L 1 1 L 18 1" />
+          <path d="M 5 14 Q 5 5 14 5" opacity="0.7"/>
+          <circle cx="1" cy="1" r="1.5" fill="#B68B3F" stroke="none"/>
+          <path d="M 8 1 L 14 1 M 1 8 L 1 14" stroke-width="0.5" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="corner br">
+        <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#B68B3F" stroke-width="0.8">
+          <path d="M 1 18 L 1 1 L 18 1" />
+          <path d="M 5 14 Q 5 5 14 5" opacity="0.7"/>
+          <circle cx="1" cy="1" r="1.5" fill="#B68B3F" stroke="none"/>
+          <path d="M 8 1 L 14 1 M 1 8 L 1 14" stroke-width="0.5" opacity="0.5"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- MONOGRAM SEAL -->
+    <div class="monogram-seal" aria-label="Knightley Studio monogram">
+      <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer ring with subtle gold -->
+        <circle cx="70" cy="70" r="68" fill="none" stroke="#1F3A2A" stroke-width="1.2"/>
+        <circle cx="70" cy="70" r="63" fill="none" stroke="#B68B3F" stroke-width="0.5" opacity="0.6"/>
+
+        <!-- Decorative dots on the ring (12 positions like clock) -->
+        <g fill="#B68B3F">
+          <circle cx="70" cy="6" r="1.5"/>
+          <circle cx="70" cy="134" r="1.5"/>
+          <circle cx="6" cy="70" r="1.5"/>
+          <circle cx="134" cy="70" r="1.5"/>
+        </g>
+
+        <!-- Inner laurel-like flourish (simplified, two arcs) -->
+        <g fill="none" stroke="#B68B3F" stroke-width="0.6" opacity="0.55">
+          <!-- Left curve -->
+          <path d="M 22 70 Q 22 50 32 38" />
+          <path d="M 22 70 Q 22 90 32 102" />
+          <!-- Right curve -->
+          <path d="M 118 70 Q 118 50 108 38" />
+          <path d="M 118 70 Q 118 90 108 102" />
+          <!-- Small leaves on left -->
+          <path d="M 24 60 L 27 56 M 24 64 L 27 60 M 25 80 L 28 84 M 25 76 L 28 80"/>
+          <!-- Small leaves on right -->
+          <path d="M 116 60 L 113 56 M 116 64 L 113 60 M 115 80 L 112 84 M 115 76 L 112 80"/>
+        </g>
+
+        <!-- Center K (slightly large, classic serif italic feel) -->
+        <text x="56" y="86" font-family="'Cormorant Garamond', Georgia, serif"
+              font-size="62" font-weight="400" fill="#1F3A2A"
+              font-style="italic" letter-spacing="0">K</text>
+
+        <!-- Center S overlapping subtly -->
+        <text x="76" y="92" font-family="'Cormorant Garamond', Georgia, serif"
+              font-size="44" font-weight="400" fill="#B68B3F"
+              font-style="italic" opacity="0.85">S</text>
+
+        <!-- Bottom curved text -->
+        <defs>
+          <path id="curve-bottom" d="M 24 70 A 46 46 0 0 0 116 70" />
+        </defs>
+        <text font-family="'Inter', sans-serif" font-size="6.5"
+              fill="#1F3A2A" letter-spacing="3.5" opacity="0.85">
+          <textPath href="#curve-bottom" startOffset="50%" text-anchor="middle">
+            EST · MMXXVI
+          </textPath>
+        </text>
+
+        <!-- Top curved text -->
+        <defs>
+          <path id="curve-top" d="M 26 72 A 44 44 0 0 1 114 72" />
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Overline -->
+    <div class="hero-overline">
+      Premium Stationery
+      <span class="hero-overline-mark">◆</span>
+      Journals
+      <span class="hero-overline-mark">◆</span>
+      Considered Gifts
+    </div>
+
+    <!-- Brand wordmark -->
+    <h1 class="brand-name">Knightley<span class="amp">&amp;</span>Studio</h1>
+
+    <!-- Tagline -->
+    <p class="brand-tagline">Letters worth keeping.</p>
+
+    <!-- Scroll cue -->
+    <div class="scroll-cue">Continue</div>
+
+  </section>
+
+  <!-- ═══════════ MANIFESTO ═══════════ -->
+  <section class="manifesto reveal">
+    <div class="manifesto-inner">
+
+      <div class="section-label">
+        <span class="section-label-divider"></span>
+        On Our Practice
+        <span class="section-label-divider"></span>
+      </div>
+
+      <p class="manifesto-eyebrow">— a brief manifesto —</p>
+
+      <p class="manifesto-text">
+        <span class="drop">W</span>e make objects for the moments that deserve <em>permanence</em>. The vows you'll say once. The thank-you note kept in a drawer for forty years. The journal someone opens after you're gone. We don't make stationery — we make small, considered objects that <em>hold weight</em>. Bound by hand, printed with care, and made for occasions you'll remember.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- Flourish divider -->
+  <div class="flourish reveal" aria-hidden="true">
+    <span class="line"></span>
+    <span class="ornament">
+      <span class="ornament-dot"></span>
+      <svg viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#B68B3F" stroke-width="1">
+        <circle cx="9" cy="9" r="3.5"/>
+        <circle cx="9" cy="9" r="1.2" fill="#B68B3F" stroke="none"/>
+      </svg>
+      <span class="ornament-dot"></span>
+    </span>
+    <span class="line"></span>
+  </div>
+
+  <!-- ═══════════ COMING SOON ═══════════ -->
+  <section class="coming reveal">
+    <div class="coming-inner">
+
+      <div class="coming-left">
+        <div class="section-label" style="margin-bottom: 36px;">
+          <span class="section-label-divider"></span>
+          The Forthcoming Catalogue
+        </div>
+
+        <h2 class="coming-heading">
+          A house of <em>paper goods</em>, opening its doors.
+        </h2>
+
+        <p class="coming-text">
+          Knightley Studio is preparing its first season of editions — premium stationery and journals for the rooms, drawers, and moments where ordinary paper will not do. Launching 2026 on Amazon, with hand-finished detail and a quiet refusal to feel mass-produced.
+        </p>
+
+        <ul class="coming-meta-list">
+          <li>
+            <span class="label">Debut</span>
+            <span class="value">2026</span>
+          </li>
+          <li>
+            <span class="label">Channel</span>
+            <span class="value">Amazon · USA</span>
+          </li>
+          <li>
+            <span class="label">Origin</span>
+            <span class="value">Wyoming, USA</span>
+          </li>
+          <li>
+            <span class="label">House</span>
+            <span class="value">Knightley Studio LLC</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="coming-right">
+        <div class="catalog-card">
+
+          <!-- Wax seal stamp -->
+          <div class="catalog-stamp">
+            <span>Vol.</span>
+            <span class="yr">I</span>
+          </div>
+
+          <div class="catalog-title">— Forthcoming Lines —</div>
+
+          <ul class="catalog-list">
+            <li>
+              <span>Wedding</span>
+              <span class="num">No. I</span>
+            </li>
+            <li>
+              <span>Journals</span>
+              <span class="num">No. II</span>
+            </li>
+            <li>
+              <span>Cards <em style="font-style: italic; color: var(--soft-black-light);">&amp;</em> Notes</span>
+              <span class="num">No. III</span>
+            </li>
+            <li>
+              <span>Considered Gifts</span>
+              <span class="num">No. IV</span>
+            </li>
+            <li>
+              <span>Desk</span>
+              <span class="num">No. V</span>
+            </li>
+          </ul>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Flourish divider -->
+  <div class="flourish reveal" aria-hidden="true">
+    <span class="line"></span>
+    <span class="ornament">
+      <span class="ornament-dot"></span>
+      <svg viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#B68B3F" stroke-width="1">
+        <circle cx="9" cy="9" r="3.5"/>
+        <circle cx="9" cy="9" r="1.2" fill="#B68B3F" stroke="none"/>
+      </svg>
+      <span class="ornament-dot"></span>
+    </span>
+    <span class="line"></span>
+  </div>
+
+  <!-- ═══════════ CONTACT ═══════════ -->
+  <section class="contact reveal">
+    <div class="contact-inner">
+
+      <div class="section-label">
+        <span class="section-label-divider"></span>
+        Correspondence
+        <span class="section-label-divider"></span>
+      </div>
+
+      <h2 class="contact-heading">For matters worth a letter.</h2>
+
+      <p class="contact-text">
+        Press, partnerships, retailers, and notes from readers — we read every line.
+      </p>
+
+      <a class="contact-email" href="mailto:hello@knightleystudio.com">
+        <span class="contact-email-label">Write To Us</span>
+        <span class="contact-email-address">hello@knightleystudio.com</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ COLOPHON / FOOTER ═══════════ -->
+  <footer class="colophon">
+    <div class="colophon-mark">❦</div>
+
+    <p class="colophon-text">
+      <strong>Knightley Studio LLC</strong><br>
+      <em>Letters worth keeping.</em><br>
+      Wyoming · United States of America
+    </p>
+
+    <div class="colophon-meta">
+      © MMXXVI
+      <span class="colophon-meta-dot"></span>
+      All Rights Reserved
+      <span class="colophon-meta-dot"></span>
+      Set in Cormorant Garamond
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: '0px 0px -50px 0px'
+  });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
